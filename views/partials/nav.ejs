@@ -1,0 +1,73 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm px-4">
+  <div class="container-fluid">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold fs-4" href="/">
+      Blogify
+    </a>
+
+    <!-- Toggler (mobile) -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarContent"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Content -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+      <div class="d-flex align-items-center gap-2">
+
+        <% if (!user) { %>
+          <!-- Guest -->
+          <a class="btn btn-outline-light" href="/user/signin">
+            Sign In
+          </a>
+          <a class="btn btn-warning fw-semibold" href="/user/signup">
+            Sign Up
+          </a>
+        <% } else { %>
+          <!-- Logged in -->
+          <span class="text-light me-2 small">
+            👋 <%= user.fullName %>
+          </span>
+
+          <a class="btn btn-success" href="/blog/add">
+            + Create Blog
+          </a>
+
+          <a class="btn btn-outline-danger" href="/user/logout">
+            Logout
+          </a>
+        <% } %>
+<button class="btn btn-sm btn-outline-light ms-3" onclick="toggleTheme()">
+  <i class="bi bi-moon"></i>
+</button>
+
+      </div>
+    </div>
+
+  </div>
+  <script>
+function toggleTheme() {
+  document.body.classList.toggle("bg-light");
+  document.body.classList.toggle("bg-dark");
+
+  localStorage.setItem("theme",
+    document.body.classList.contains("bg-light") ? "light" : "dark"
+  );
+}
+
+window.onload = () => {
+  const theme = localStorage.getItem("theme");
+  if (theme === "light") {
+    document.body.classList.add("bg-light");
+  } else {
+    document.body.classList.add("bg-dark");
+  }
+};
+</script>
+
+</nav>

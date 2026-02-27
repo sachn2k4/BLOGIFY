@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <%- include("partials/head") %>
+</head>
+<body class="bg-light">
+
+<%- include("partials/nav", { user: null }) %>
+
+<div class="container mt-5 col-md-4">
+  <% if (error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+
+  <form method="POST">
+    <input class="form-control mb-2" name="email" placeholder="Email" required>
+    <input class="form-control mb-2" name="password" type="password" placeholder="Password" required>
+    <button class="btn btn-primary w-100">Sign In</button>
+  </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Blogify</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body{background:#111;color:#fff}
+.blog-card{background:#1a1a1a;border-radius:12px;overflow:hidden}
+.blog-img{height:200px;object-fit:cover;width:100%}
+</style>
+</head>
+
+<body>
+
+<%- include("partials/nav") %>
+
+<div class="container mt-5">
+<div class="row g-4">
+
+<% blogs.forEach(blog=>{ 
+const isLiked = user && blog.likes.some(id=>id.toString()===user._id.toString());
+%>
+
+<div class="col-md-3">
+
+<div class="card blog-card h-100">
+
+<% if(blog.coverImageURL){ %>
+<img src="/uploads/<%= blog.coverImageURL %>" class="blog-img">
+<% } %>
+
+<div class="card-body">
+
+<h6><%= blog.title %></h6>
+
+<div class="d-flex justify-content-between align-items-center">
+
+<a href="/blog/<%= blog._id %>" class="btn btn-light btn-sm">View</a>
+
+<button onclick="toggleLike('<%= blog._id %>')" class="btn text-white">
+<i id="heart-<%= blog._id %>" class="bi <%= isLiked?'bi-heart-fill text-danger':'bi-heart' %>"></i>
+<span id="count-<%= blog._id %>"><%= blog.likes.length %></span>
+</button>
+
+</div>
+
+<% if(user && blog.createdBy && blog.createdBy._id.toString()===user._id.toString()){ %>
+<form action="/blog/delete/<%= blog._id %>" method="POST" class="mt-2">
+<button class="btn btn-outline-light btn-sm w-100">Delete</button>
+</form>
+<% } %>
+
+</div>
+
+</div>
+</div>
+
+<% }) %>
+
+</div>
+</div>
+
+<script>
+async function toggleLike(id){
+const res = await fetch(`/blog/like/${id}`,{method:"POST"});
+const data = await res.json();
+if(!data.success){alert("Login required");return;}
+
+const heart = document.getElementById("heart-"+id);
+const count = document.getElementById("count-"+id);
+
+count.innerText = data.count;
+
+if(data.liked){
+heart.classList.remove("bi-heart");
+heart.classList.add("bi-heart-fill","text-danger");
+}else{
+heart.classList.remove("bi-heart-fill","text-danger");
+heart.classList.add("bi-heart");
+}
+}
+</script>
+
+</body>
+</html>
